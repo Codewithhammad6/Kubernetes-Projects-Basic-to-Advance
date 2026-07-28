@@ -1,6 +1,4 @@
-Ye complete `README.md` ka code hai. Isko apni `README.md` file mein paste kar do:
-
-````markdown
+```
 # Kubernetes First Project - Django Notes App
 
 A complete **Django Notes Application deployed on Kubernetes using Nginx Ingress Controller**.
