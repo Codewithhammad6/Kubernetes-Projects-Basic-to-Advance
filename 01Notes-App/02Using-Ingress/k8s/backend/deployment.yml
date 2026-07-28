@@ -1,0 +1,39 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: backend-deployment
+  namespace: notes-app
+
+spec:
+  replicas: 3
+
+  selector:
+    matchLabels:
+      app: backend
+
+  template:
+    metadata:
+      labels:
+        app: backend
+
+    spec:
+      containers:
+      - name: backend
+        image: hammadch123/backendnotes:v1
+        ports:
+        - containerPort: 5000
+
+        envFrom:
+        - configMapRef:
+            name: backend-config
+
+        - secretRef:
+            name: backend-secret
+
+        command:
+        - sh
+        - -c
+        - |
+          python manage.py migrate --noinput && \
+          gunicorn notesapp.wsgi --bind 0.0.0.0:5000
